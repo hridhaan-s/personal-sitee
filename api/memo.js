@@ -426,7 +426,6 @@ export default async function handler(req, res) {
           { id: "linkedin", name: "LinkedIn", handle: "Hridhaan Sahay", url: "https://www.linkedin.com/in/hridhaan-sahay", category: "Social", description: "Professional updates and conversations", logo: "", enabled: true, order: 1 },
           { id: "youtube", name: "YouTube", handle: "@Astro-2HR", url: "https://www.youtube.com/@Astro-2HR", category: "Social", description: "Videos and experiments", logo: "", enabled: true, order: 2 },
           { id: "slack", name: "Slack", handle: "Hack Club", url: "https://hackclub.enterprise.slack.com/team/U0A1984JZBM", category: "Community", description: "Find me in the Hack Club community", logo: "", enabled: true, order: 3 },
-          { id: "email", name: "Email", handle: "hi@hridhaan.me", url: "mailto:hi@hridhaan.me", category: "Contact", description: "For thoughtful notes and opportunities", logo: "", enabled: true, order: 4 }
         ];
         return json(res, 200, { links: links.filter(x => x && x.enabled !== false).sort((a, b) => (a.order || 0) - (b.order || 0)) }, "public, s-maxage=30, stale-while-revalidate=300");
       }
