@@ -10,8 +10,8 @@ const SITE = (process.env.MEMO_SITE_URL || "https://hridhaan.me").replace(/\/+$/
 const LOCAL = process.env.MEMO_LOCAL_DIR || "";
 const GH = "https://api.github.com";
 const MAX_UPLOAD = 4 * 1024 * 1024;
-const MEDIA_TYPES = { "image/png": "png", "image/jpeg": "jpg", "image/webp": "webp", "image/gif": "gif", "image/avif": "avif", "application/pdf": "pdf", "video/mp4": "mp4", "video/webm": "webm" };
-const EXT_TYPES = { png: "image/png", jpg: "image/jpeg", webp: "image/webp", gif: "image/gif", avif: "image/avif", pdf: "application/pdf", mp4: "video/mp4", webm: "video/webm" };
+const MEDIA_TYPES = { "image/svg+xml": "svg", "image/png": "png", "image/jpeg": "jpg", "image/webp": "webp", "image/gif": "gif", "image/avif": "avif", "application/pdf": "pdf", "video/mp4": "mp4", "video/webm": "webm" };
+const EXT_TYPES = { svg: "image/svg+xml", png: "image/png", jpg: "image/jpeg", webp: "image/webp", gif: "image/gif", avif: "image/avif", pdf: "application/pdf", mp4: "video/mp4", webm: "video/webm" };
 
 
 
@@ -409,7 +409,7 @@ export default async function handler(req, res) {
 
       if (q.media) {
         const name = String(q.media);
-        if (!/^[a-f0-9]{16}\.(png|jpg|webp|gif|avif|pdf|mp4|webm)$/.test(name)) return json(res, 400, { error: "bad media name" });
+        if (!/^[a-f0-9]{16}\.(svg|png|jpg|webp|gif|avif|pdf|mp4|webm)$/.test(name)) return json(res, 400, { error: "bad media name" });
         const buf = await store.read("media/" + name);
         if (!buf) return json(res, 404, { error: "not found" });
         res.setHeader("Content-Type", EXT_TYPES[name.split(".").pop()]);
@@ -417,6 +417,18 @@ export default async function handler(req, res) {
         if (name.endsWith(".pdf")) res.setHeader("Content-Disposition", "inline; filename=\"memo-attachment.pdf\"");
         res.setHeader("Cache-Control", "public, max-age=31536000, immutable");
         return res.status(200).send(buf);
+      }
+
+      if (q.socials !== undefined) {
+        const saved = await readJSON("socials.json");
+        const links = Array.isArray(saved) ? saved : [
+          { id: "github", name: "GitHub", handle: "@hridhaan-s", url: "https://github.com/hridhaan-s", category: "Social", description: "Code, projects and open source", logo: "", enabled: true, order: 0 },
+          { id: "linkedin", name: "LinkedIn", handle: "Hridhaan Sahay", url: "https://www.linkedin.com/in/hridhaan-sahay", category: "Social", description: "Professional updates and conversations", logo: "", enabled: true, order: 1 },
+          { id: "youtube", name: "YouTube", handle: "@Astro-2HR", url: "https://www.youtube.com/@Astro-2HR", category: "Social", description: "Videos and experiments", logo: "", enabled: true, order: 2 },
+          { id: "slack", name: "Slack", handle: "Hack Club", url: "https://hackclub.enterprise.slack.com/team/U0A1984JZBM", category: "Community", description: "Find me in the Hack Club community", logo: "", enabled: true, order: 3 },
+          { id: "email", name: "Email", handle: "hi@hridhaan.me", url: "mailto:hi@hridhaan.me", category: "Contact", description: "For thoughtful notes and opportunities", logo: "", enabled: true, order: 4 }
+        ];
+        return json(res, 200, { links: links.filter(x => x && x.enabled !== false).sort((a, b) => (a.order || 0) - (b.order || 0)) }, "public, s-maxage=30, stale-while-revalidate=300");
       }
 
       if (q.list !== undefined) {
@@ -432,6 +444,10 @@ export default async function handler(req, res) {
 
       if (q.admin) {
         if (!authed(req)) return json(res, 401, { error: "Log in again." });
+        if (q.admin === "socials") {
+          const saved = await readJSON("socials.json");
+          return json(res, 200, { links: Array.isArray(saved) ? saved.sort((a, b) => (a.order || 0) - (b.order || 0)) : [] });
+        }
         if (q.admin === "list") {
           const { idx } = await getIndex();
           return json(res, 200, { settings: idx.settings || {}, posts: sortPosts(idx.posts), repo: LOCAL ? "local folder" : REPO + "@" + BRANCH });
@@ -464,11 +480,38 @@ export default async function handler(req, res) {
     if (!authed(req)) return json(res, 401, { error: "Log in again." });
     if (!configured()) return json(res, 500, { error: "GITHUB_TOKEN isn't set on the server, so nothing can be saved." });
 
+    if (body.action === "socials") {
+      if (!Array.isArray(body.links) || body.links.length > 100) return json(res, 400, { error: "Provide up to 100 social links." });
+      const links = body.links.map(function (item, index) {
+        const name = String(item.name || "").trim().slice(0, 48);
+        const url = String(item.url || "").trim().slice(0, 2048);
+        const logo = String(item.logo || "").trim().slice(0, 2048);
+        const category = String(item.category || "Social").trim().slice(0, 24);
+        if (!name || !/^(https:\/\/|mailto:)/i.test(url)) throw new Error("Each link needs a name and a valid HTTPS or email URL.");
+        if (logo && !(/^\/api\/memo\?media=[a-f0-9]{16}\.(svg|png|jpg|webp|gif|avif)$/i.test(logo) || /^https:\/\//i.test(logo))) throw new Error("Logo must be an uploaded image or HTTPS image URL.");
+        return {
+          id: String(item.id || crypto.randomBytes(8).toString("hex")).replace(/[^a-z0-9_-]/gi, "").slice(0, 40),
+          name, handle: String(item.handle || "").trim().slice(0, 80), url,
+          category: category || "Social", description: String(item.description || "").trim().slice(0, 120),
+          logo, enabled: item.enabled !== false, order: index
+        };
+      });
+      await store.write([{ path: "socials.json", content: JSON.stringify(links, null, 2) }], "Socials: update public links");
+      return json(res, 200, { ok: true, links });
+    }
+
     if (body.action === "upload") {
       const ext = MEDIA_TYPES[body.type];
       if (!ext) return json(res, 400, { error: "Supported uploads: PNG, JPEG, WebP, GIF, AVIF and PDF." });
       const buf = Buffer.from(String(body.data || ""), "base64");
       if (!buf.length) return json(res, 400, { error: "Empty image." });
+      if (body.type === "image/svg+xml") {
+        const svg = buf.toString("utf8");
+        if (!/^\s*<svg[\s>]/i.test(svg) || /<!DOCTYPE|<!ENTITY|<\s*(script|foreignObject|iframe|object|embed)\b|\bon[a-z]+\s*=|(?:href|xlink:href)\s*=\s*["']\s*(?:https?:|\/\/|javascript:|data:)|url\s*\(/i.test(svg)) {
+          return json(res, 400, { error: "This SVG contains unsupported or unsafe content. Export a simple standalone SVG logo." });
+        }
+      }
+
       if (buf.length > MAX_UPLOAD) return json(res, 413, { error: "File is over the 4 MB upload limit." });
       const name = crypto.createHash("sha256").update(buf).digest("hex").slice(0, 16) + "." + ext;
       if (!(await store.read("media/" + name))) {
