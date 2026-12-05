@@ -8,7 +8,7 @@ function showApp(){ $("login").hidden=true;$("app").hidden=false;render(); }
 function load(){return request("GET",null,"?admin=socials").then(function(d){links=d.links||[];showApp()})}
 function login(e){e.preventDefault();$("loginBtn").disabled=true;$("loginError").textContent="";request("POST",{action:"login",password:$("password").value}).then(function(d){token=d.token;try{localStorage.setItem("memo-token",token)}catch(e){};return load()}).catch(function(e){$("loginError").textContent=e.message}).finally(function(){$("loginBtn").disabled=false})}
 $("loginForm").addEventListener("submit",login);
-function initials(s){return String(s||"?").trim().split(/\\s+/).slice(0,2).map(function(x){return x[0]||""}).join("").toUpperCase()}
+function initials(s){return String(s||"?").trim().split(/\s+/).slice(0,2).map(function(x){return x[0]||""}).join("").toUpperCase()}
 function make(tag,cls,txt){var el=document.createElement(tag);if(cls)el.className=cls;if(txt!==undefined)el.textContent=txt;return el}
 function field(item,key,label,wide){var wrap=make("label",wide?"wide":"",label);var input=make("input","sa-field");input.value=item[key]||"";input.dataset.key=key;input.placeholder=label;wrap.appendChild(input);return wrap}
 function render(){
