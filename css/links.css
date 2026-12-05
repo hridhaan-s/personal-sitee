@@ -1,28 +1,19 @@
-/* Dedicated links page — inherits the portfolio's theme tokens. */
-.links-wrap{width:min(100% - 40px,860px);margin:0 auto}
-.links-main{width:min(100%,680px);margin:76px auto 100px}
-.links-kicker{display:flex;align-items:center;gap:10px;font:600 11px/1.4 var(--mono);letter-spacing:.14em;color:var(--faint)}
-.links-kicker span{width:7px;height:7px;border-radius:50%;background:var(--link);box-shadow:0 0 14px var(--link)}
-.links-main h1{font-size:clamp(42px,8vw,66px);line-height:1.02;letter-spacing:-.055em;margin:22px 0 15px;font-weight:800}
-.links-main h1 em{font-style:normal;color:var(--link)}
-.links-intro{font-size:17px;line-height:1.7;color:var(--muted);max-width:540px}
-.social-groups{display:grid;gap:35px;margin-top:48px}
-.social-group h2{font:600 11px/1.4 var(--mono);letter-spacing:.13em;text-transform:uppercase;color:var(--faint);margin:0 0 12px}
-.social-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.social-card{display:flex;align-items:center;gap:14px;min-width:0;padding:15px 16px;border:1px solid var(--border);border-radius:13px;background:var(--card);color:var(--text);text-decoration:none;transition:transform .18s var(--ease),border-color .18s,background .18s}
-.social-card:hover{transform:translateY(-2px);border-color:var(--border-hover);background:var(--card-hover);color:var(--heading)}
-.social-logo{width:42px;height:42px;flex:0 0 42px;display:grid;place-items:center;border:1px solid var(--border);border-radius:11px;background:var(--bg);color:var(--link);font-size:13px;font-weight:800;overflow:hidden}
-.social-logo img{width:23px;height:23px;object-fit:contain}
-.social-copy{min-width:0;flex:1}
-.social-name{display:block;color:var(--heading);font-size:15px;font-weight:700;line-height:1.3}
-.social-handle{display:block;margin-top:3px;color:var(--muted);font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.social-arrow{color:var(--faint);font-size:17px;transition:transform .18s,color .18s}
-.social-card:hover .social-arrow{transform:translate(2px,-2px);color:var(--link)}
-.links-note{display:flex;gap:16px;margin-top:52px;padding:20px;border:1px solid var(--border);border-radius:14px;background:var(--card)}
-.note-mark{color:var(--link);font-size:22px;line-height:1.3}
-.links-note strong{font-size:15px}.links-note p{color:var(--muted);font-size:13px;margin:4px 0 9px}.links-note a{font-size:14px}
-.links-foot{margin-top:26px;color:var(--faint);font-size:12px}.links-foot a{margin-left:5px}
-.links-loading,.links-empty{color:var(--muted);font-size:14px}
-#themeToggle{display:grid;place-items:center;width:34px;height:34px;border:1px solid var(--border);border-radius:9px;background:var(--card);color:var(--text);cursor:pointer}
-@media(max-width:560px){.links-wrap{width:min(100% - 32px,860px)}.links-main{margin:54px auto 76px}.social-grid{grid-template-columns:1fr}.social-groups{margin-top:36px;gap:28px}.social-card{padding:13px 14px}.links-main h1{font-size:48px}}
-@media(prefers-reduced-motion:reduce){.social-card,.social-arrow{transition:none}}
+/* Minimal, text-first social directory inspired by the reference layout. */
+.socials-page{width:min(100% - 40px,680px);margin:0 auto;padding:42px 0 90px;color:var(--text)}
+.back-home{display:inline-block;color:var(--muted);font-size:13px;text-decoration:none;margin-bottom:34px}
+.back-home:hover{color:var(--link)}
+.socials-page h1{font-size:34px;line-height:1.15;letter-spacing:-.045em;font-weight:700;color:var(--heading);margin:0 0 8px}
+.page-description{font-size:15px;color:var(--muted);margin:0 0 27px;line-height:1.65}
+.social-sections{display:grid;gap:25px}
+.social-section h2{font-size:16px;line-height:1.4;font-weight:600;color:var(--heading);margin:0 0 9px}
+.social-list{display:flex;flex-direction:column;align-items:flex-start;gap:8px}
+.social-link{display:inline-flex;align-items:baseline;gap:8px;max-width:100%;font-size:14px;line-height:1.6;text-decoration:none;color:var(--link)}
+.social-link:hover{text-decoration:underline;text-underline-offset:3px}
+.social-link .social-handle{color:var(--muted);overflow-wrap:anywhere}
+.social-link .social-handle:empty{display:none}
+.social-link .social-name{font-weight:500}
+.social-link .social-arrow{font-size:11px;color:var(--faint)}
+.social-link:hover .social-arrow{color:var(--link)}
+.page-note{font-size:13px;line-height:1.65;color:var(--muted);margin:27px 0 0}
+.loading,.empty{font-size:14px;color:var(--muted)}
+@media(max-width:560px){.socials-page{width:calc(100% - 36px);padding-top:30px}.back-home{margin-bottom:28px}.socials-page h1{font-size:31px}}
