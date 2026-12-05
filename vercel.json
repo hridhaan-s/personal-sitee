@@ -74,6 +74,19 @@
           "value": "DENY"
         }
       ]
+    },
+    {
+      "source": "/social-admin.html",
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex, nofollow"
+        },
+        {
+          "key": "X-Frame-Options",
+          "value": "DENY"
+        }
+      ]
     }
   ]
 }
