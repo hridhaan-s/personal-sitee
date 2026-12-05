@@ -8,7 +8,7 @@
     try{localStorage.setItem("theme",next)}catch(e){}
     document.dispatchEvent(new CustomEvent("themechange"));
   });
-  function initials(s){return String(s||"?").trim().split(/\\s+/).slice(0,2).map(function(x){return x[0]||""}).join("").toUpperCase()}
+  function initials(s){return String(s||"?").trim().split(/\s+/).slice(0,2).map(function(x){return x[0]||""}).join("").toUpperCase()}
   function safeUrl(s){try{var u=new URL(s,location.origin);return (u.protocol==="https:"||u.protocol==="mailto:")?u.href:null}catch(e){return null}}
   function render(links){
     host.textContent="";
