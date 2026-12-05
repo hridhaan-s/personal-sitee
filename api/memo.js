@@ -446,7 +446,14 @@ export default async function handler(req, res) {
         if (!authed(req)) return json(res, 401, { error: "Log in again." });
         if (q.admin === "socials") {
           const saved = await readJSON("socials.json");
-          return json(res, 200, { links: Array.isArray(saved) ? saved.sort((a, b) => (a.order || 0) - (b.order || 0)) : [] });
+          const links = Array.isArray(saved) ? saved : [
+            { id: "github", name: "GitHub", handle: "@hridhaan-s", url: "https://github.com/hridhaan-s", category: "Social", description: "Code, projects and open source", logo: "", enabled: true, order: 0 },
+            { id: "linkedin", name: "LinkedIn", handle: "Hridhaan Sahay", url: "https://www.linkedin.com/in/hridhaan-sahay", category: "Social", description: "Professional updates and conversations", logo: "", enabled: true, order: 1 },
+            { id: "youtube", name: "YouTube", handle: "@Astro-2HR", url: "https://www.youtube.com/@Astro-2HR", category: "Social", description: "Videos and experiments", logo: "", enabled: true, order: 2 },
+            { id: "slack", name: "Slack", handle: "Hack Club", url: "https://hackclub.enterprise.slack.com/team/U0A1984JZBM", category: "Community", description: "Find me in the Hack Club community", logo: "", enabled: true, order: 3 },
+            { id: "email", name: "Email", handle: "hi@hridhaan.me", url: "mailto:hi@hridhaan.me", category: "Contact", description: "For thoughtful notes and opportunities", logo: "", enabled: true, order: 4 }
+          ];
+          return json(res, 200, { links: links.slice().sort((a, b) => (a.order || 0) - (b.order || 0)) });
         }
         if (q.admin === "list") {
           const { idx } = await getIndex();
