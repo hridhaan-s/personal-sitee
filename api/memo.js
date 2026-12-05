@@ -422,37 +422,15 @@ export default async function handler(req, res) {
       if (q.socials !== undefined) {
         const saved = await readJSON("socials.json");
         const links = Array.isArray(saved) ? saved : [
-          { id: "github", name: "GitHub", handle: "@hridhaan-s", url: "https://github.com/hridhaan-s", category: "Social", description: "Code, projects and open source", logo: "", enabled: true, order: 0 },
-          { id: "linkedin", name: "LinkedIn", handle: "Hridhaan Sahay", url: "https://www.linkedin.com/in/hridhaan-sahay", category: "Social", description: "Professional updates and conversations", logo: "", enabled: true, order: 1 },
-          { id: "youtube", name: "YouTube", handle: "@Astro-2HR", url: "https://www.youtube.com/@Astro-2HR", category: "Social", description: "Videos and experiments", logo: "", enabled: true, order: 2 },
-          { id: "slack", name: "Slack", handle: "Hack Club", url: "https://hackclub.enterprise.slack.com/team/U0A1984JZBM", category: "Community", description: "Find me in the Hack Club community", logo: "", enabled: true, order: 3 },
-        ];
-        return json(res, 200, { links: links.filter(x => x && x.enabled !== false).sort((a, b) => (a.order || 0) - (b.order || 0)) }, "public, s-maxage=30, stale-while-revalidate=300");
-      }
-
-      if (q.list !== undefined) {
-        const { idx } = await getIndex();
-        return json(res, 200, publicIndex(idx), "public, s-maxage=15, stale-while-revalidate=300");
-      }
-
-      if (q.post) {
-        const p = await getPost(String(q.post));
-        if (!p || p.visibility === "draft") return json(res, 404, { error: "not found" });
-        return json(res, 200, Object.assign(meta(p), { html: p.html }), "public, s-maxage=15, stale-while-revalidate=300");
-      }
-
-      if (q.admin) {
-        if (!authed(req)) return json(res, 401, { error: "Log in again." });
-        if (q.admin === "socials") {
-          const saved = await readJSON("socials.json");
-          const links = Array.isArray(saved) ? saved : [
-            { id: "github", name: "GitHub", handle: "@hridhaan-s", url: "https://github.com/hridhaan-s", category: "Social", description: "Code, projects and open source", logo: "", enabled: true, order: 0 },
-            { id: "linkedin", name: "LinkedIn", handle: "Hridhaan Sahay", url: "https://www.linkedin.com/in/hridhaan-sahay", category: "Social", description: "Professional updates and conversations", logo: "", enabled: true, order: 1 },
-            { id: "youtube", name: "YouTube", handle: "@Astro-2HR", url: "https://www.youtube.com/@Astro-2HR", category: "Social", description: "Videos and experiments", logo: "", enabled: true, order: 2 },
-            { id: "slack", name: "Slack", handle: "Hack Club", url: "https://hackclub.enterprise.slack.com/team/U0A1984JZBM", category: "Community", description: "Find me in the Hack Club community", logo: "", enabled: true, order: 3 },
-            { id: "email", name: "Email", handle: "hi@hridhaan.me", url: "mailto:hi@hridhaan.me", category: "Contact", description: "For thoughtful notes and opportunities", logo: "", enabled: true, order: 4 }
-          ];
-          return json(res, 200, { links: links.slice().sort((a, b) => (a.order || 0) - (b.order || 0)) });
+            { id: "github", name: "GitHub", handle: "@hridhaan-s", url: "https://github.com/hridhaan-s", category: "Socials", description: "Code and open source", logo: "", enabled: true, order: 0 },
+            { id: "linkedin", name: "LinkedIn", handle: "/in/hridhaan-sahay", url: "https://www.linkedin.com/in/hridhaan-sahay", category: "Socials", description: "Professional network", logo: "", enabled: true, order: 1 },
+            { id: "youtube", name: "YouTube", handle: "@Astro-2HR", url: "https://www.youtube.com/@Astro-2HR", category: "Socials", description: "Videos and astronomy", logo: "", enabled: true, order: 2 },
+            { id: "slack", name: "Slack", handle: "Hack Club", url: "https://hackclub.enterprise.slack.com/team/U0A1984JZBM", category: "Socials", description: "Hack Club community", logo: "", enabled: true, order: 3 },
+            { id: "email", name: "General", handle: "hi@hridhaan.me", url: "mailto:hi@hridhaan.me", category: "Email", description: "General enquiries", logo: "", enabled: true, order: 4 },
+            { id: "memo", name: "Memo", handle: "hridhaan.me/memo", url: "https://hridhaan.me/memo", category: "Elsewhere", description: "Notes and writing", logo: "", enabled: true, order: 5 },
+            { id: "projects", name: "Projects", handle: "hridhaan.me/projects", url: "https://hridhaan.me/projects", category: "Elsewhere", description: "Things I've built", logo: "", enabled: true, order: 6 },
+            { id: "astrophotography", name: "Astrophotography", handle: "hridhaan.me/astrophotography", url: "https://hridhaan.me/astrophotography", category: "Elsewhere", description: "Night-sky photography", logo: "", enabled: true, order: 7 }
+          ];          return json(res, 200, { links: links.slice().sort((a, b) => (a.order || 0) - (b.order || 0)) });
         }
         if (q.admin === "list") {
           const { idx } = await getIndex();
