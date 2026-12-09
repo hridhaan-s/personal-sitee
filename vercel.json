@@ -7,6 +7,11 @@
   },
   "redirects": [
     {
+      "source": "/projects",
+      "destination": "https://scrapbook.hridhaan.me/",
+      "permanent": false
+    },
+    {
       "source": "/archive",
       "destination": "/achievements",
       "permanent": true
