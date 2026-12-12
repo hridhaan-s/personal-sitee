@@ -7,11 +7,13 @@
 .social-sections{display:grid;gap:25px}
 .social-section h2{font-size:16px;line-height:1.4;font-weight:600;color:var(--heading);margin:0 0 9px}
 .social-list{display:flex;flex-direction:column;align-items:flex-start;gap:8px}
-.social-link{display:inline-flex;align-items:baseline;gap:8px;max-width:100%;font-size:14px;line-height:1.6;text-decoration:none;color:var(--link)}
+.social-link{display:inline-flex;align-items:center;gap:8px;max-width:100%;font-size:14px;line-height:1.6;text-decoration:none;color:var(--link)}
 .social-link:hover{text-decoration:underline;text-underline-offset:3px}
 .social-link .social-handle{color:var(--muted);overflow-wrap:anywhere}
 .social-link .social-handle:empty{display:none}
 .social-link .social-name{font-weight:500}
+.social-logo{width:18px;height:18px;flex:none;border-radius:5px;object-fit:contain}
+.social-initial{display:inline-grid;place-items:center;font-size:10px;font-weight:600;color:var(--muted);background:var(--card);border:1px solid var(--border)}
 .social-link .social-arrow{font-size:11px;color:var(--faint)}
 .social-link:hover .social-arrow{color:var(--link)}
 .page-note{font-size:13px;line-height:1.65;color:var(--muted);margin:27px 0 0}

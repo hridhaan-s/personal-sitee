@@ -13,6 +13,9 @@ function render(links){
    groups[category].forEach(function(item){
      var a=make("a","social-link");a.href=safeUrl(item.url);if(!item.url.toLowerCase().startsWith("mailto:")){a.target="_blank";a.rel="noopener noreferrer"}
      var name=make("span","social-name",item.name),handle=make("span","social-handle",item.handle||""),arrow=make("span","social-arrow","↗");arrow.setAttribute("aria-hidden","true");
+     var logo=safeUrl(item.logo||"");
+     if(logo){var img=make("img","social-logo");img.src=logo;img.alt="";img.width=18;img.height=18;img.loading="lazy";img.decoding="async";img.onerror=function(){img.replaceWith(make("span","social-logo social-initial",(item.name||"?").charAt(0).toUpperCase()))};a.append(img)}
+     else a.append(make("span","social-logo social-initial",(item.name||"?").charAt(0).toUpperCase()));
      a.append(name,handle,arrow);list.appendChild(a);
    });
    section.append(heading,list);host.appendChild(section);
