@@ -254,8 +254,7 @@
       const d = pct <= 1 ? "" : moonPath(m.lit, m.waxing);
       lines.forEach(function (line) {
         line.querySelector(".moon-text").textContent = msg;
-        const lit = line.querySelector(".moon-lit");
-        if (lit) lit.setAttribute("d", d);
+        line.querySelectorAll(".moon-lit").forEach(function (lit) { lit.setAttribute("d", d); });
         line.hidden = false;
       });
     }

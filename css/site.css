@@ -313,9 +313,14 @@ strong { color: var(--heading); font-weight: 700; }
 .clock { color: var(--muted); }
 .clock strong { font-variant-numeric: tabular-nums; }
 
-.moon-icon { display: inline-block; vertical-align: -2px; margin-right: 6px; }
+.moon-icon { display: inline-block; vertical-align: -3px; margin-right: 8px; overflow: visible; }
 .moon-dark { fill: var(--moon-dark); }
-.moon-lit { fill: var(--moon-lit); }
+.moon-stop-hi { stop-color: var(--moon-lit); }
+.moon-stop-lo { stop-color: var(--moon-lit); stop-opacity: .7; }
+.moon-maria { fill: var(--moon-dark); opacity: .14; }
+.moon-rim { fill: none; stroke: var(--moon-lit); stroke-opacity: .18; stroke-width: .6; }
+:root:not([data-theme="light"]) .moon-icon,
+[data-night] .moon-icon { filter: drop-shadow(0 0 3px color-mix(in srgb, var(--moon-lit) 30%, transparent)); }
 
 
 
